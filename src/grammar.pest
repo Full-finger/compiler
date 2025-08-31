@@ -1,0 +1,65 @@
+WHITESPACE = _{ (" " | "\t" | "\n" | "\r")+ }
+COMMENT = _{ ("//" ~ (!"\n" ~ ANY)*) |("/*" ~ (!"*/" ~ ANY)* ~ "*/")}
+  
+
+CONST = { "const" }
+INT   = { "int" }
+VOID  = { "void" }
+
+IF    = { "if" }
+ELSE  = { "else" }
+WHILE = { "while" }
+BREAK = { "break" }
+CONTINUE = { "continue" }
+RETURN = { "return" }
+
+IDENT = { (ASCII_ALPHA | "_") ~ (ASCII_ALPHANUMERIC | "_")* }
+
+INTEGER_CONST = @{
+      "0x" ~ ASCII_HEX_DIGIT+          // 十六进制
+    | "0X" ~ ASCII_HEX_DIGIT+          // 十六进制（大写 X）
+    | "0"  ~ ASCII_OCT_DIGIT+          // 八进制（0 开头，后面只能 0-7）
+    | ASCII_NONZERO_DIGIT ~ ASCII_DIGIT*   // 十进制（非 0 开头）
+    | "0"                                // 单独的 0
+}
+
+PLUS  = { "+" }
+MINUS = { "-" }
+MUL   = { "*" }
+DIV   = { "/" }
+MOD   = { "%" }
+ASSIGN = { "=" }
+
+EQ    = { "==" }
+NEQ   = { "!=" }
+LT    = { "<" }
+LE    = { "<=" }
+GT    = { ">" }
+GE    = { ">=" }
+NOT   = { "!" }
+AND   = { "&&" }
+OR    = { "||" }
+
+L_PAREN = { "(" }
+R_PAREN = { ")" }
+L_BRACKT = { "[" }
+R_BRACKT = { "]" }
+L_BRACE = { "{" } 
+R_BRACE = { "}" }
+
+COMMA = { "," }
+SEMICOLON = { ";" }
+
+file = {
+    (
+        CONST | INT | VOID | IF | ELSE | WHILE | BREAK | CONTINUE | RETURN
+        | IDENT
+        | INTEGER_CONST
+        | PLUS | MINUS | MUL | DIV | MOD
+        | ASSIGN | EQ | NEQ | LT | LE | GT | GE | NOT | AND | OR
+        | L_PAREN | R_PAREN
+        | L_BRACKT | R_BRACKT      
+        | L_BRACE | R_BRACE        
+        | COMMA | SEMICOLON
+    )*
+}
