@@ -6,7 +6,7 @@ int func(int arg) {
 
 int main() {
     int x, y;
-    x = 02;
+    x = 07;
     y = 0x1;
     x = x - 1 + y;
     if (+-!!!x) {
